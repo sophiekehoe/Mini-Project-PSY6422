@@ -12,7 +12,7 @@ The data used in this project was sourced from 'UC Irvine Machine Learning Repos
 
 #### [Research Question]{.underline}
 
-This project aims to reveal whether there is a relationship between students' school absences and their weekend alcohol consumption through a single visualisation, ultimately answering the following question - Is there an association with students' school absences and their weekend alcohol consumption?.
+This project aims to reveal whether there is a relationship between students' school absences and their weekend alcohol consumption through a single visualisation, ultimately answering the following question: Is there an association with students' school absences and their weekend alcohol consumption?.
 
 #### [Data Preparation]{.underline}
 
