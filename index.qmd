@@ -19,11 +19,11 @@ This project aims to reveal whether there is a relationship between students' sc
 To prepare my data for my visualisation, I first had to load my data into R.
 
 ```{r}
-#Loading in the necessary packages and the raw data
 #| echo: true
 #| output: false
 #| message: false
 #| warning: false
+#Loading in the necessary packages and the raw data
 library(tidyverse)
 library(data.table)
 rawdata <- fread("student-mat.csv")
