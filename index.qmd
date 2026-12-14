@@ -55,8 +55,9 @@ This data set contains 33 variables, however to answer my research question, I a
 clean_data <- raw_tibble %>% 
   select(absences, Walc)
 head(clean_data)
-str(clean_data)
+```
 
+```{r}
 #Checking for missing values, there is none.
 colSums(is.na(clean_data))
 
@@ -68,6 +69,15 @@ table(clean_data$absences)
 #check for invalid values, there is none
 sum(clean_data$Walc < 1 | clean_data$Walc > 5, na.rm = TRUE)
 sum(clean_data$absences < 0, na.rm = TRUE)
+
+```
+
+Weekend alcohol consumption was originally stored as an integer as we can see from the tibble, however it actually represents an ordinal categorical variable, with students scoring their weekend alcohol consumption on a scale of 1 (very low) to 5 (very high). Therefore to visualise this I must convert 'Walc' into a factor in order to treat each number rating as a different group.
+
+```{r}
+#I want to create a box plot to answer my research question, so I need to convert 'Walc' into a factor rather than a numeric variable. 
+clean_data$Walc <- as.factor(clean_data$Walc)
+class(clean_data$Walc)
 ```
 
 #### [Visualisations]{.underline}
