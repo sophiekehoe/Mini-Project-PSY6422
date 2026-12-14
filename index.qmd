@@ -39,15 +39,17 @@ head(raw_tibble)
 
 ```{r}
 #| echo: true
-#| output: hide
+#| output: false
 #| message: false
 #| warning: false
+
 str(raw_tibble)
 dim(raw_tibble)
 summary(raw_tibble)
 
 #Checking for duplicates, none were found
 duplicated(raw_tibble)
+
 ```
 
 This data set contains 33 variables, however to answer my research question, I am only interested in two variables - students' school absences (absences) and weekend alcohol consumption (Walc). Therefore, I created a smaller dataset and conducted further inspections.
