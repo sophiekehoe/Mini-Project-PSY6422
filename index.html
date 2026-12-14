@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -83,10 +118,268 @@ ul.task-list li input[type="checkbox"] {
 <section id="data-preparation" class="level4">
 <h4 class="anchored" data-anchor-id="data-preparation"><u>Data Preparation</u></h4>
 <p>To prepare my data for my visualisation, I first had to load my data into R.</p>
-<pre><code>#Loading in the necessary packages and the raw data
-library(tidyverse)
-library(data.table)
-rawdata &lt;- fread("student-mat.csv")</code></pre>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Loading in the necessary packages and the raw data</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attaching package: 'data.table'
+
+The following objects are masked from 'package:lubridate':
+
+    hour, isoweek, isoyear, mday, minute, month, quarter, second, wday,
+    week, yday, year
+
+The following objects are masked from 'package:dplyr':
+
+    between, first, last
+
+The following object is masked from 'package:purrr':
+
+    transpose
+
+The following object is masked from 'package:base':
+
+    %notin%</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>rawdata <span class="ot">&lt;-</span> <span class="fu">fread</span>(<span class="st">"student-mat.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Then, I created a tibble and inspected the raw data</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Making the raw data into a tibble and inspecting it.</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>raw_tibble <span class="ot">&lt;-</span> <span class="fu">as_tibble</span>(rawdata)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(raw_tibble)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 33
+  school sex     age address famsize Pstatus  Medu  Fedu Mjob     Fjob    reason
+  &lt;chr&gt;  &lt;chr&gt; &lt;int&gt; &lt;chr&gt;   &lt;chr&gt;   &lt;chr&gt;   &lt;int&gt; &lt;int&gt; &lt;chr&gt;    &lt;chr&gt;   &lt;chr&gt; 
+1 GP     F        18 U       GT3     A           4     4 at_home  teacher course
+2 GP     F        17 U       GT3     T           1     1 at_home  other   course
+3 GP     F        15 U       LE3     T           1     1 at_home  other   other 
+4 GP     F        15 U       GT3     T           4     2 health   servic… home  
+5 GP     F        16 U       GT3     T           3     3 other    other   home  
+6 GP     M        16 U       LE3     T           4     3 services other   reput…
+# ℹ 22 more variables: guardian &lt;chr&gt;, traveltime &lt;int&gt;, studytime &lt;int&gt;,
+#   failures &lt;int&gt;, schoolsup &lt;chr&gt;, famsup &lt;chr&gt;, paid &lt;chr&gt;,
+#   activities &lt;chr&gt;, nursery &lt;chr&gt;, higher &lt;chr&gt;, internet &lt;chr&gt;,
+#   romantic &lt;chr&gt;, famrel &lt;int&gt;, freetime &lt;int&gt;, goout &lt;int&gt;, Dalc &lt;int&gt;,
+#   Walc &lt;int&gt;, health &lt;int&gt;, absences &lt;int&gt;, G1 &lt;int&gt;, G2 &lt;int&gt;, G3 &lt;int&gt;</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(raw_tibble)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [395 × 33] (S3: tbl_df/tbl/data.frame)
+ $ school    : chr [1:395] "GP" "GP" "GP" "GP" ...
+ $ sex       : chr [1:395] "F" "F" "F" "F" ...
+ $ age       : int [1:395] 18 17 15 15 16 16 16 17 15 15 ...
+ $ address   : chr [1:395] "U" "U" "U" "U" ...
+ $ famsize   : chr [1:395] "GT3" "GT3" "LE3" "GT3" ...
+ $ Pstatus   : chr [1:395] "A" "T" "T" "T" ...
+ $ Medu      : int [1:395] 4 1 1 4 3 4 2 4 3 3 ...
+ $ Fedu      : int [1:395] 4 1 1 2 3 3 2 4 2 4 ...
+ $ Mjob      : chr [1:395] "at_home" "at_home" "at_home" "health" ...
+ $ Fjob      : chr [1:395] "teacher" "other" "other" "services" ...
+ $ reason    : chr [1:395] "course" "course" "other" "home" ...
+ $ guardian  : chr [1:395] "mother" "father" "mother" "mother" ...
+ $ traveltime: int [1:395] 2 1 1 1 1 1 1 2 1 1 ...
+ $ studytime : int [1:395] 2 2 2 3 2 2 2 2 2 2 ...
+ $ failures  : int [1:395] 0 0 3 0 0 0 0 0 0 0 ...
+ $ schoolsup : chr [1:395] "yes" "no" "yes" "no" ...
+ $ famsup    : chr [1:395] "no" "yes" "no" "yes" ...
+ $ paid      : chr [1:395] "no" "no" "yes" "yes" ...
+ $ activities: chr [1:395] "no" "no" "no" "yes" ...
+ $ nursery   : chr [1:395] "yes" "no" "yes" "yes" ...
+ $ higher    : chr [1:395] "yes" "yes" "yes" "yes" ...
+ $ internet  : chr [1:395] "no" "yes" "yes" "yes" ...
+ $ romantic  : chr [1:395] "no" "no" "no" "yes" ...
+ $ famrel    : int [1:395] 4 5 4 3 4 5 4 4 4 5 ...
+ $ freetime  : int [1:395] 3 3 3 2 3 4 4 1 2 5 ...
+ $ goout     : int [1:395] 4 3 2 2 2 2 4 4 2 1 ...
+ $ Dalc      : int [1:395] 1 1 2 1 1 1 1 1 1 1 ...
+ $ Walc      : int [1:395] 1 1 3 1 2 2 1 1 1 1 ...
+ $ health    : int [1:395] 3 3 3 5 5 5 3 1 1 5 ...
+ $ absences  : int [1:395] 6 4 10 2 4 10 0 6 0 0 ...
+ $ G1        : int [1:395] 5 5 7 15 6 15 12 6 16 14 ...
+ $ G2        : int [1:395] 6 5 8 14 10 15 12 5 18 15 ...
+ $ G3        : int [1:395] 6 6 10 15 10 15 11 6 19 15 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(raw_tibble)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 395  33</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(raw_tibble)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>       school           sex           age            address         famsize   
+ Length   :395   Length   :395   Min.   :15.0   Length   :395   Length   :395  
+ N.unique :  2   N.unique :  2   1st Qu.:16.0   N.unique :  2   N.unique :  2  
+ N.blank  :  0   N.blank  :  0   Median :17.0   N.blank  :  0   N.blank  :  0  
+ Min.nchar:  2   Min.nchar:  1   Mean   :16.7   Min.nchar:  1   Min.nchar:  3  
+ Max.nchar:  2   Max.nchar:  1   3rd Qu.:18.0   Max.nchar:  1   Max.nchar:  3  
+                                 Max.   :22.0                                  
+      Pstatus         Medu            Fedu              Mjob    
+ Length   :395   Min.   :0.000   Min.   :0.000   Length   :395  
+ N.unique :  2   1st Qu.:2.000   1st Qu.:2.000   N.unique :  5  
+ N.blank  :  0   Median :3.000   Median :2.000   N.blank  :  0  
+ Min.nchar:  1   Mean   :2.749   Mean   :2.522   Min.nchar:  5  
+ Max.nchar:  1   3rd Qu.:4.000   3rd Qu.:3.000   Max.nchar:  8  
+                 Max.   :4.000   Max.   :4.000                  
+        Fjob           reason         guardian     traveltime   
+ Length   :395   Length   :395   Length   :395   Min.   :1.000  
+ N.unique :  5   N.unique :  4   N.unique :  3   1st Qu.:1.000  
+ N.blank  :  0   N.blank  :  0   N.blank  :  0   Median :1.000  
+ Min.nchar:  5   Min.nchar:  4   Min.nchar:  5   Mean   :1.448  
+ Max.nchar:  8   Max.nchar: 10   Max.nchar:  6   3rd Qu.:2.000  
+                                                 Max.   :4.000  
+   studytime        failures          schoolsup         famsup   
+ Min.   :1.000   Min.   :0.0000   Length   :395   Length   :395  
+ 1st Qu.:1.000   1st Qu.:0.0000   N.unique :  2   N.unique :  2  
+ Median :2.000   Median :0.0000   N.blank  :  0   N.blank  :  0  
+ Mean   :2.035   Mean   :0.3342   Min.nchar:  2   Min.nchar:  2  
+ 3rd Qu.:2.000   3rd Qu.:0.0000   Max.nchar:  3   Max.nchar:  3  
+ Max.   :4.000   Max.   :3.0000                                  
+        paid         activities       nursery          higher   
+ Length   :395   Length   :395   Length   :395   Length   :395  
+ N.unique :  2   N.unique :  2   N.unique :  2   N.unique :  2  
+ N.blank  :  0   N.blank  :  0   N.blank  :  0   N.blank  :  0  
+ Min.nchar:  2   Min.nchar:  2   Min.nchar:  2   Min.nchar:  2  
+ Max.nchar:  3   Max.nchar:  3   Max.nchar:  3   Max.nchar:  3  
+                                                                
+      internet        romantic       famrel         freetime    
+ Length   :395   Length   :395   Min.   :1.000   Min.   :1.000  
+ N.unique :  2   N.unique :  2   1st Qu.:4.000   1st Qu.:3.000  
+ N.blank  :  0   N.blank  :  0   Median :4.000   Median :3.000  
+ Min.nchar:  2   Min.nchar:  2   Mean   :3.944   Mean   :3.235  
+ Max.nchar:  3   Max.nchar:  3   3rd Qu.:5.000   3rd Qu.:4.000  
+                                 Max.   :5.000   Max.   :5.000  
+     goout            Dalc            Walc           health     
+ Min.   :1.000   Min.   :1.000   Min.   :1.000   Min.   :1.000  
+ 1st Qu.:2.000   1st Qu.:1.000   1st Qu.:1.000   1st Qu.:3.000  
+ Median :3.000   Median :1.000   Median :2.000   Median :4.000  
+ Mean   :3.109   Mean   :1.481   Mean   :2.291   Mean   :3.554  
+ 3rd Qu.:4.000   3rd Qu.:2.000   3rd Qu.:3.000   3rd Qu.:5.000  
+ Max.   :5.000   Max.   :5.000   Max.   :5.000   Max.   :5.000  
+    absences            G1              G2              G3       
+ Min.   : 0.000   Min.   : 3.00   Min.   : 0.00   Min.   : 0.00  
+ 1st Qu.: 0.000   1st Qu.: 8.00   1st Qu.: 9.00   1st Qu.: 8.00  
+ Median : 4.000   Median :11.00   Median :11.00   Median :11.00  
+ Mean   : 5.709   Mean   :10.91   Mean   :10.71   Mean   :10.42  
+ 3rd Qu.: 8.000   3rd Qu.:13.00   3rd Qu.:13.00   3rd Qu.:14.00  
+ Max.   :75.000   Max.   :19.00   Max.   :19.00   Max.   :20.00  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking for duplicates, none were found</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">duplicated</span>(raw_tibble)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  [1] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [13] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [25] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [37] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [49] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [61] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [73] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [85] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+ [97] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[109] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[121] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[133] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[145] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[157] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[169] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[181] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[193] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[205] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[217] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[229] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[241] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[253] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[265] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[277] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[289] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[301] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[313] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[325] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[337] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[349] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[361] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[373] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE
+[385] FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE FALSE</code></pre>
+</div>
+</div>
+<p>This data set contains 33 variables, however to answer my research question, I am only interested in two variables - students’ school absences (absences) and weekend alcohol consumption (Walc). Therefore, I created a smaller dataset and conducted further inspections.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Creating a smaller data set, selecting only the relevant variables and inspecting it</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>clean_data <span class="ot">&lt;-</span> raw_tibble <span class="sc">%&gt;%</span> </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(absences, Walc)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(clean_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 2
+  absences  Walc
+     &lt;int&gt; &lt;int&gt;
+1        6     1
+2        4     1
+3       10     3
+4        2     1
+5        4     2
+6       10     2</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(clean_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [395 × 2] (S3: tbl_df/tbl/data.frame)
+ $ absences: int [1:395] 6 4 10 2 4 10 0 6 0 0 ...
+ $ Walc    : int [1:395] 1 1 3 1 2 2 1 1 1 1 ...</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Checking for missing values, there is none.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(clean_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>absences     Walc 
+       0        0 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Summarising the clean data</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(clean_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    absences           Walc      
+ Min.   : 0.000   Min.   :1.000  
+ 1st Qu.: 0.000   1st Qu.:1.000  
+ Median : 4.000   Median :2.000  
+ Mean   : 5.709   Mean   :2.291  
+ 3rd Qu.: 8.000   3rd Qu.:3.000  
+ Max.   :75.000   Max.   :5.000  </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(clean_data<span class="sc">$</span>Walc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  1   2   3   4   5 
+151  85  80  51  28 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(clean_data<span class="sc">$</span>absences)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  0   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19 
+115   3  65   8  53   5  31   7  22   3  17   3  12   3  12   3   7   1   5   1 
+ 20  21  22  23  24  25  26  28  30  38  40  54  56  75 
+  4   1   3   1   1   1   1   1   1   1   1   1   1   1 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">#check for invalid values, there is none</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(clean_data<span class="sc">$</span>Walc <span class="sc">&lt;</span> <span class="dv">1</span> <span class="sc">|</span> clean_data<span class="sc">$</span>Walc <span class="sc">&gt;</span> <span class="dv">5</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(clean_data<span class="sc">$</span>absences <span class="sc">&lt;</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
 </section>
 <section id="visualisations" class="level4">
 <h4 class="anchored" data-anchor-id="visualisations"><u>Visualisations</u></h4>
