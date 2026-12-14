@@ -38,11 +38,7 @@ head(raw_tibble)
 ```
 
 ```{r}
-#| echo: true
 #| output: false
-#| message: false
-#| warning: false
-
 str(raw_tibble)
 dim(raw_tibble)
 summary(raw_tibble)
