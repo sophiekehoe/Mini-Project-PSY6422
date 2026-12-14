@@ -35,6 +35,13 @@ Then, I created a tibble and inspected the raw data
 #Making the raw data into a tibble and inspecting it.
 raw_tibble <- as_tibble(rawdata)
 head(raw_tibble)
+```
+
+```{r}
+#| echo: true
+#| output: hide
+#| message: false
+#| warning: false
 str(raw_tibble)
 dim(raw_tibble)
 summary(raw_tibble)
