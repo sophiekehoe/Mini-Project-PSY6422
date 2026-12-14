@@ -16,6 +16,15 @@ This project aims to reveal whether there is a relationship between students' sc
 
 #### [Data Preparation]{.underline}
 
+To prepare my data for my visualisation, I first had to load my data into R.
+
+```         
+#Loading in the necessary packages and the raw data
+library(tidyverse)
+library(data.table)
+rawdata <- fread("student-mat.csv")
+```
+
 #### [Visualisations]{.underline}
 
 #### [Summary]{.underline}
