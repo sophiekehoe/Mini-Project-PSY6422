@@ -1,0 +1,108 @@
+---
+title: "Mini-Project"
+format: html
+editor: visual
+---
+
+## Is there an association between students' school absences and their weekend alcohol consumption?
+
+#### [Data Origins]{.underline}
+
+The data used in this project was sourced from 'UC Irvine Machine Learning Repository', [here](https://archive.ics.uci.edu/dataset/320/student+performance) I found the dataset collected about students' performance in two Portuguese secondary schools. It displays data on the students' demographic, school, social, and academic information. This data was collected through questionnaires and school reports and organised into two datasets, one involving mathematics students and the other involving Portuguese language students. For this project, I have chosen to answer my research question using the data about mathematics students. This dataset includes 395 students and 33 variables, including weekend alcohol consumption 'Walc' and school absences 'absences' which are the variables we are interested in for this research question.  The students' weekend alcohol consumption is scored on a scale of 1-5, with 1 meaning very low and 5 meaning very high.
+
+#### [Research Question]{.underline}
+
+This project aims to reveal whether there is a relationship between students' school absences and their weekend alcohol consumption through a single visualisation, ultimately answering the following question: Is there an association with students' school absences and their weekend alcohol consumption?.
+
+#### [Data Preparation]{.underline}
+
+To prepare my data for my visualisation, I first had to load my data into R.
+
+```{r}
+#| echo: true
+#| output: false
+#| message: false
+#| warning: false
+#Loading in the necessary packages and the raw data
+library(tidyverse)
+library(data.table)
+rawdata <- fread("student-mat.csv")
+```
+
+Then, I created a tibble and inspected the raw data
+
+```{r}
+#Making the raw data into a tibble and inspecting it.
+raw_tibble <- as_tibble(rawdata)
+head(raw_tibble)
+```
+
+```{r}
+#| output: false
+dim(raw_tibble)
+summary(raw_tibble)
+
+#Checking for duplicates, none were found
+duplicated(raw_tibble)
+
+```
+
+This data set contains 33 variables, however to answer my research question, I am only interested in two variables - students' school absences (absences) and weekend alcohol consumption (Walc). Therefore, I created a smaller dataset and conducted further inspections.
+
+```{r}
+#Creating a smaller data set, selecting only the relevant variables and inspecting it
+clean_data <- raw_tibble %>% 
+  select(absences, Walc)
+head(clean_data)
+```
+
+```{r}
+#| output: false
+#Checking for missing values, there is none.
+colSums(is.na(clean_data))
+
+```
+
+```{r}
+#Summarising the clean data
+summary(clean_data)
+table(clean_data$Walc)
+table(clean_data$absences)
+```
+
+```{r}
+#| output: false
+#check for invalid values, there is none
+sum(clean_data$Walc < 1 | clean_data$Walc > 5, na.rm = TRUE)
+sum(clean_data$absences < 0, na.rm = TRUE)
+
+```
+
+Weekend alcohol consumption was originally stored as an integer as we can see from the tibble, however it actually represents an ordinal categorical variable, with students scoring their weekend alcohol consumption on a scale of 1 (very low) to 5 (very high). Therefore to visualise this I must convert 'Walc' into a factor in order to treat each number rating as a different group.
+
+```{r}
+#I want to create a box plot to answer my research question,so I need to convert 'Walc' into a factor rather than a numeric variable. 
+clean_data$Walc <- as.factor(clean_data$Walc)
+class(clean_data$Walc)
+```
+
+#### [Visualisations]{.underline}
+
+Now that the data has been inspected and cleaned, it's time to answer my research question through data visualisation. I decided to create a box plot to compare the distribution of students' absences across the five different weekend alcohol consumption groups. This allows us to compare any differences in the median values for each weekend alcohol consumption group, whilst also demonstrating the variability and identifying any outliers.
+
+```{r}
+#Plotting my visualisation
+ggplot(data = clean_data, aes(x = Walc, y = absences, fill = Walc))+
+  geom_boxplot()+
+  labs(title = "School Absences by the Level of Weekend Alcohol Consumption", x = "Weekend Alcohol Consumption (1-5)", y = "Number of school absences")
+
+```
+
+##### [Interpretation of results]{.underline}
+
+#### [Limitations]{.underline} 
+
+#### [Future directions]{.underline}
+
+#### [Conclusion]{.underline}
+

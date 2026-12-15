@@ -94,4 +94,10 @@ ggplot(data = clean_data, aes(x = Walc, y = absences, fill = Walc))+
 
 ```
 
-#### [Summary]{.underline}
+##### Interpretation of results
+
+#### [Limitations]{.underline} 
+
+#### [Future directions]{.underline}
+
+#### [Conclusion]{.underline}
