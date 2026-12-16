@@ -5,7 +5,6 @@ rawdata <- fread("student-mat.csv")
 #Making the raw data into a tibble and inspecting it.
 raw_tibble <- as_tibble(rawdata)
 head(raw_tibble)
-str(raw_tibble)
 dim(raw_tibble)
 summary(raw_tibble)
 #Checking for duplicates, none were found
@@ -14,7 +13,6 @@ duplicated(raw_tibble)
 clean_data <- raw_tibble %>% 
   select(absences, Walc)
 head(clean_data)
-str(clean_data)
 #Checking for missing values, there is none.
 colSums(is.na(clean_data))
 #Summarising the clean data
@@ -34,3 +32,4 @@ clean_data$Walc <- as.factor(clean_data$Walc)
 ggplot(data = clean_data, aes(x = Walc, y = absences, fill = Walc))+
   geom_boxplot()+
   labs(title = "School Absences by the Level of Weekend Alcohol Consumption", x = "Weekend Alcohol Consumption (1-5)", y = "Number of school absences")
+

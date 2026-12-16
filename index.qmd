@@ -8,7 +8,7 @@ editor: visual
 
 #### [Data Origins]{.underline}
 
-The data used in this project was sourced from 'UC Irvine Machine Learning Repository', [here](https://archive.ics.uci.edu/dataset/320/student+performance) I found the dataset collected about students' performance in two Portuguese secondary schools. It displays data on the students' demographic, school, social, and academic information. This data was collected through questionnaires and school reports and organised into two datasets, one involving mathematics students and the other involving Portuguese language students. For this project, I have chosen to answer my research question using the data about mathematics students. This dataset includes 395 students and 33 variables, including weekend alcohol consumption 'Walc' and school absences 'absences' which are the variables we are interested in for this research question.  The students' weekend alcohol consumption is scored on a scale of 1-5, with 1 meaning very low and 5 meaning very high.
+The data used in this project was sourced from 'UC Irvine Machine Learning Repository', [here](https://archive.ics.uci.edu/dataset/320/student+performance) I found the dataset collected about students' performance in two Portuguese secondary schools. It displays data on the students' demographic, school, social, and academic information. This data was collected through questionnaires and school reports and organised into two datasets, one involving mathematics students and the other involving Portuguese language students. For this project, I have chosen to answer my research question using the data about mathematics students. This dataset includes 395 students and 33 variables, including weekend alcohol consumption 'Walc' and school absences 'absences' which are the variables I am interested in for this research question.  The students' weekend alcohol consumption is scored on a scale of 1-5, with 1 meaning very low and 5 meaning very high.
 
 #### [Research Question]{.underline}
 
@@ -16,7 +16,7 @@ This project aims to reveal whether there is a relationship between students' sc
 
 #### [Data Preparation]{.underline}
 
-To prepare my data for my visualisation, I first had to load my data into R.
+To prepare my data for my visualisation, I first had to load the neccesary packages and my data into R.
 
 ```{r}
 #| echo: true
