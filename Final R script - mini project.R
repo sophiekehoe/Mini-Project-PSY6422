@@ -19,11 +19,9 @@ colSums(is.na(clean_data))
 summary(clean_data)
 table(clean_data$Walc)
 table(clean_data$absences)
-#check for invalid values, there is none
+#check for invalid values, there is none.
 sum(clean_data$Walc < 1 | clean_data$Walc > 5, na.rm = TRUE)
 sum(clean_data$absences < 0, na.rm = TRUE)
-
-
 
 #Now the data has been cleaned and inspected, its time for the visualisation. 
 #I want to create a box plot to answer my research question, so I need to convert 'Walc' into a factor rather than a numeric variable. 
