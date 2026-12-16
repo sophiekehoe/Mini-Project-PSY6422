@@ -109,7 +109,7 @@ This visualisation suggests that there is an association between students' schoo
 
 ## [Limitations]{.underline} 
 
-This dataset does come with some limitations. Students rated their weekend alcohol consumption with a self-report measure which could lead to reporting bias. Therefore the answers that students provided about themselves may not be accurate. Furthermore, this data was collected in 2014, patterns in student alcohol consumption and their school absences may have changed over the decade. There is also an issue with the generalisability of this dataset given that the findings only come from two Portuguese secondary schools, it may not generalise to other students in different parts of the world. 
+This dataset does come with some limitations. Students rated their weekend alcohol consumption with a self-report measure which could lead to reporting bias. Therefore the answers that students provided about themselves may not be accurate. Furthermore, this data was collected some decades ago, patterns in student alcohol consumption and their school absences may have changed over time. There is also an issue with the generalisability of this dataset given that the findings only come from two Portuguese secondary schools, it may not generalise to other students in different parts of the world. 
 
 ## [Future directions]{.underline}
 
