@@ -104,6 +104,12 @@ This visualisation suggests that there is an association between students' schoo
 
 #### [Limitations]{.underline} 
 
+This dataset does come with some limitations. Students rated their weekend alcohol consumption with a self-report measure which could lead to reporting bias. Therefore the answers that students provided about themselves may not be accurate. Furthermore, this data was collected in 2014, patterns in student alcohol consumption and their school absences may have changed over the decade. There is also an issue with the generalisability of this dataset given that the findings only come from two Portuguese secondary schools, it may not generalise to other students in different parts of the world. 
+
 #### [Future directions]{.underline}
 
+For future research, I think it would be interesting to look at other variables within this data set that could predict students' school absences, especially given the extreme outliers shown in my visualisation. Additionally, if I had more time I would analyse gender differences to see whether the association between students' school absences and their weekend alcohol consumption differs between males and females. I would also like to combine both the Portuguese language and mathematics students datasets to see if there is a difference in results.
+
 #### [Conclusion]{.underline}
+
+To conclude, my visualisation suggests that there is an association between students' school absences and their weekend alcohol consumption, however I believe other factors must play a role in this . Throughout this course, I have learned how to import, inspect, transform, and tidy data using R and it has developed my confidence in producing reproducible analysis using R and Quarto. In particular, this mini project has taught me how to choose the appropriate visualisation for my research question, with regards to the variables I'm using. Furthermore, I learned that outliers can be of great importance and shouldn't always be removed as they can provide significant insights to the research question at hand, despite making the main distribution look smaller due to the scale of the graph.
