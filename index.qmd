@@ -17,11 +17,11 @@ The data used in this project was sourced from 'UC Irvine Machine Learning Repos
 
 # [Research Question]{.underline}
 
-This project aims to reveal whether there is a relationship between students' school absences and their weekend alcohol consumption through a single visualisation, ultimately answering the following question: Is there an association with students' school absences and their weekend alcohol consumption?.
+This project aims to reveal whether there is a relationship between students' school absences and their weekend alcohol consumption through a single visualisation, ultimately answering the following question: Is there an association between students' school absences and their weekend alcohol consumption?
 
 # [Data Preparation]{.underline}
 
-To prepare my data for my visualisation, I first had to load the neccesary packages and my data into R.
+To prepare my data for my visualisation, I first had to load the necessary packages and my data into R.
 
 ```{r}
 #| echo: true
@@ -107,7 +107,7 @@ ggplot(data = clean_data, aes(x = Walc, y = absences, fill = Walc))+
 
 ## [Interpretation of results]{.underline}
 
-This visualisation suggests that there is an association between students' school absences and their weekend alcohol consumption as the median number of absences per group does increase. However, it isn't an obvious increase with groups 1 and 2, and groups 3 and 4 having the same median absences making the association between absences and alcohol consumption not too prominent. Furthermore, it's important to note there are several outliers from this boxplot, with the majority and the largest of them sitting in group 1. The largest outlier within this data set is a student with 75 school absences, with this student reporting a very low weekend alcohol consumption. This demonstrates that this association is not consistent across each individual . However, a few extreme outliers in one group doesn’t imply that the whole group has a high absence level. From these outliers it can be inferred that other factors may play a role in whether a student is absent or not. Nevertheless, group 1 has the lowest median number of school absences and group 5 has the highest, suggesting that the more alcohol consumed on a weekend is more likely to lead to a school absence.
+This visualisation suggests that there is an association between students' school absences and their weekend alcohol consumption as the median number of absences per group does increase. However, it isn't an obvious increase with groups 1 and 2, and groups 3 and 4 having the same median absences making the association between absences and alcohol consumption not too prominent. Furthermore, it's important to note there are several outliers from this boxplot, with the majority and the largest of them sitting in group 1. The largest outlier within this data set is a student with 75 school absences, with this student reporting a very low weekend alcohol consumption. This demonstrates that this association is not consistent across each individual. However, a few extreme outliers in one group doesn’t imply that the whole group has a high absence level. From these outliers it can be inferred that other factors may play a role in whether a student is absent or not. Nevertheless, group 1 has the lowest median number of school absences and group 5 has the highest, suggesting that higher weekend alcohol consumption is associated with higher school absences.
 
 ## [Limitations]{.underline}
 
@@ -119,4 +119,4 @@ For future research, I think it would be interesting to look at other variables 
 
 # [Conclusion]{.underline}
 
-To conclude, my visualisation suggests that there is an association between students' school absences and their weekend alcohol consumption, however I believe other factors play a role in this . Throughout this course, I have learned how to import, inspect, transform, and tidy data using R and it has developed my confidence in producing reproducible analysis using R and Quarto. In particular, this mini project has taught me how to choose the appropriate visualisation for my research question, with regards to the variables I'm using. Furthermore, I learned that outliers can be of great importance and shouldn't always be removed as they can provide significant insights to the research question at hand, despite making the main distribution look smaller due to the scale of the graph.
+To conclude, my visualisation suggests that there is an association between students' school absences and their weekend alcohol consumption, however I believe other factors play a role in this. Throughout this course, I have learned how to import, inspect, transform, and tidy data using R and it has developed my confidence in producing reproducible analysis using R and Quarto. In particular, this mini project has taught me how to choose the appropriate visualisation for my research question, with regards to the variables I'm using. Furthermore, I learned that outliers can be of great importance and shouldn't always be removed as they can provide significant insights to the research question at hand, despite making the main distribution look smaller due to the scale of the graph.
